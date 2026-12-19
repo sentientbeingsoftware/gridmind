@@ -54,13 +54,28 @@ class AppPersistenceService {
     await prefs.setString('last_config_$game', json.encode(config, toEncodable: (o) => o is Enum ? o.name : o));
   }
 
+  /// Set when a saved setting could not be parsed and was reset; the next
+  /// setup screen shows a notice and calls [takeResetNotice].
+  static bool _resetNoticePending = false;
+
+  /// True once per reset: returns the pending flag and clears it.
+  static bool takeResetNotice() {
+    final p = _resetNoticePending;
+    _resetNoticePending = false;
+    return p;
+  }
+
   Future<Map<String, dynamic>?> getLastConfig(String game) async {
     final prefs = await _getPrefs();
-    final str = prefs.getString('last_config_$game');
+    final key = 'last_config_$game';
+    final str = prefs.getString(key);
     if (str == null || str.isEmpty) return null;
     try {
       return json.decode(str) as Map<String, dynamic>;
     } catch (e) {
+      // Reset only this key; high scores live under other keys.
+      await prefs.remove(key);
+      _resetNoticePending = true;
       return null;
     }
   }
@@ -88,13 +103,13 @@ class AppPersistenceService {
     final prefs = await _getPrefs();
     final hexList = prefs.getString(_customPaletteKey);
     if (hexList == null || hexList.isEmpty) return [];
-    return hexList.split(',').map((hex) {
-      try {
-        return Color(int.parse(hex, radix: 16));
-      } catch (_) {
-        return Colors.grey;
-      }
-    }).toList();
+    try {
+      return hexList.split(',').map((hex) => Color(int.parse(hex, radix: 16))).toList();
+    } catch (_) {
+      await prefs.remove(_customPaletteKey);
+      _resetNoticePending = true;
+      return [];
+    }
   }
 
   static const String _themeModeKey = 'app_theme_mode';

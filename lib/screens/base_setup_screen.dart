@@ -43,6 +43,14 @@ class _BaseSetupScreenState extends State<BaseSetupScreen> {
     setState(() {
       _loading = false;
     });
+    if (AppPersistenceService.takeResetNotice()) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Saved settings could not be read and were reset')),
+        );
+      });
+    }
     // First launch of this game: show the walkthrough once.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) maybeShowWalkthrough(context, widget.game);

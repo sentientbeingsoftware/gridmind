@@ -182,6 +182,37 @@ class GameMetadata {
     return config;
   }
 
+  /// Keys that make a game harder when raised, in the order they are tried.
+  /// Dropdown items are listed easy -> hard, so "next item" is harder.
+  static const _harderKeys = ['gridSize', 'numberOfSquares', 'colorCount', 'difficulty', 'speed'];
+
+  /// [current] (a running game's config) with ONE setting raised a step, or null at the maximum.
+  Map<String, dynamic>? harderConfig(Map<String, dynamic> current) {
+    // Games pass ints; resolveConfig expects the slider's doubles.
+    final base = resolveConfig({
+      for (final e in current.entries) e.key: e.value is num ? (e.value as num).toDouble() : e.value,
+    });
+    for (final key in _harderKeys) {
+      for (final o in configOptions.where((o) => o.key == key)) {
+        dynamic next;
+        if (o is SliderConfigOption) {
+          final step = o.divisions == null ? 1.0 : (o.max - o.min) / o.divisions!;
+          next = (base[key] as double) + step;
+          if (next > o.max + 1e-9) continue;
+        } else if (o is DropdownConfigOption) {
+          final i = o.items.indexWhere((it) => it.value == base[key]);
+          if (i < 0 || i + 1 >= o.items.length) continue;
+          next = o.items[i + 1].value;
+        } else {
+          continue;
+        }
+        final raised = resolveConfig({...base, key: next});
+        if (raised[key] != base[key]) return raised;
+      }
+    }
+    return null;
+  }
+
   GameMetadata({
     required this.id,
     required this.title,
