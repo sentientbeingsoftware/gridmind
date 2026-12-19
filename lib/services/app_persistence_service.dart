@@ -201,6 +201,12 @@ class AppPersistenceService {
     }
   }
 
+  // Career profile: one versioned JSON string (see CareerService). Local only.
+  static const String _careerKey = 'career_profile';
+
+  Future<String?> getCareerJson() async => (await _getPrefs()).getString(_careerKey);
+  Future<void> setCareerJson(String v) async => (await _getPrefs()).setString(_careerKey, v);
+
   // Favorites management
   static const String _favoritesKey = 'favorite_games';
 
