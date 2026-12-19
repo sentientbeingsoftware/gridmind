@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../services/telemetry_service.dart';
+import '../services/career_service.dart';
 import '../utils/rules_text.dart';
 
 /// Reusable base game screen shell that provides a premium, unified HUD layout
@@ -111,7 +112,7 @@ class BaseGameScreen extends StatefulWidget {
   State<BaseGameScreen> createState() => _BaseGameScreenState();
 }
 
-class _BaseGameScreenState extends State<BaseGameScreen> {
+class _BaseGameScreenState extends State<BaseGameScreen> with WidgetsBindingObserver {
   final TelemetryService _telemetry = TelemetryService();
   late DateTime _sessionStartTime;
   late Stopwatch _stopwatch;
@@ -122,10 +123,68 @@ class _BaseGameScreenState extends State<BaseGameScreen> {
     super.initState();
     _sessionStartTime = DateTime.now();
     _stopwatch = Stopwatch()..start();
+    WidgetsBinding.instance.addObserver(this);
+    _careerBegin();
+  }
+
+  // Career stats (local only). _careerOpen = a started game that has not ended yet.
+  final Stopwatch _careerWatch = Stopwatch();
+  bool _careerOpen = false, _usedUndo = false;
+
+  void _careerBegin() {
+    final id = widget.gameId;
+    if (id == null) return;
+    _careerOpen = true;
+    _usedUndo = false;
+    _careerWatch..reset()..start();
+    CareerService.instance.gameStarted(id).catchError((_) {});
+  }
+
+  /// A game left unfinished (exit or restart): keep its play time.
+  void _careerAbandon() {
+    final id = widget.gameId;
+    if (id == null || !_careerOpen) return;
+    _careerOpen = false;
+    _careerWatch.stop();
+    CareerService.instance.addTime(id, _careerWatch.elapsed.inSeconds).catchError((_) {});
+  }
+
+  void _careerEnd(bool won) {
+    final id = widget.gameId;
+    if (id == null || !_careerOpen) return;
+    _careerOpen = false;
+    _careerWatch.stop();
+    CareerService.instance
+        .gameEnded(id,
+            won: won,
+            seconds: _careerWatch.elapsed.inSeconds,
+            undoAvailable: widget.onUndo != null,
+            usedUndo: _usedUndo,
+            hard: widget.gameConfig?['difficulty'] == 'hard')
+        .then((fresh) {
+      if (!mounted) return;
+      final m = ScaffoldMessenger.maybeOf(context);
+      for (final a in fresh) {
+        m?.showSnackBar(SnackBar(content: Text('Achievement unlocked: ${a.title}')));
+      }
+    }).catchError((_) {});
+  }
+
+  // Foreground only: the career clock stops while the app is backgrounded.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!_careerOpen) return;
+    if (state == AppLifecycleState.resumed) {
+      _careerWatch.start();
+    } else if (state == AppLifecycleState.paused) {
+      _careerWatch.stop();
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _careerAbandon();
     _stopwatch.stop();
     _logQuitEvent();
     super.dispose();
@@ -164,6 +223,13 @@ class _BaseGameScreenState extends State<BaseGameScreen> {
   @override
   void didUpdateWidget(BaseGameScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.isGameWon && !oldWidget.isGameWon) {
+      _careerEnd(true);
+    } else if (widget.isGameOver && !oldWidget.isGameOver) {
+      _careerEnd(false);
+    } else if (!widget.isGameWon && !widget.isGameOver && (oldWidget.isGameWon || oldWidget.isGameOver)) {
+      if (!_careerOpen) _careerBegin(); // game restarted itself
+    }
     if (widget.isGameWon && !oldWidget.isGameWon) {
       GameEffects.instance.win();
     } else if (widget.isGameOver && !oldWidget.isGameOver) {
@@ -406,7 +472,10 @@ class _BaseGameScreenState extends State<BaseGameScreen> {
                         label: const Text('Undo'),
                         onPressed: (widget.isGameWon || widget.isGameOver)
                             ? null
-                            : widget.onUndo,
+                            : () {
+                                _usedUndo = true;
+                                widget.onUndo!();
+                              },
                         style: ElevatedButton.styleFrom(padding: buttonPadding),
                       ),
                     if (widget.onReset != null)
@@ -414,6 +483,8 @@ class _BaseGameScreenState extends State<BaseGameScreen> {
                         icon: const Icon(Icons.refresh),
                         label: const Text('Restart'),
                         onPressed: () {
+                          _careerAbandon();
+                          _careerBegin();
                           _stopwatch.reset();
                           _stopwatch.start();
                           _sessionStartTime = DateTime.now();
