@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.0'  # keep in sync with ci_cd.yml (test/workflow_flutter_version_test.dart enforces it)
           channel: 'stable'
           cache: true
       - run: flutter pub get

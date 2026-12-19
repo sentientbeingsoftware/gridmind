@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/game_metadata.dart';
+import 'walkthroughs.dart';
 import '../models/pattern_speed.dart';
 import '../models/collapse_models.dart';
 import '../screens/simon_game_screen.dart';
@@ -30,6 +31,7 @@ class GameRegistry {
   static final List<GameMetadata> games = [
     GameMetadata(
       id: 'simon',
+      walkthrough: kWalkthroughs['simon']!,
       title: 'Simon Game',
       description:
           'A classic memory game where players repeat increasingly longer flashing color sequences.',
@@ -76,6 +78,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'slideandsolve',
+      walkthrough: kWalkthroughs['slideandsolve']!,
       keyboardHint: 'Arrow keys or WASD move the cursor. Press Space to grab it, then the arrows slide its row or column. Press Space again to let go.',
       title: 'Slide and Solve',
       description:
@@ -103,6 +106,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'collapse',
+      walkthrough: kWalkthroughs['collapse']!,
       keyboardHint: 'Arrow keys or WASD move the cursor. Press Space to grab a block, then an arrow swaps it that way. Press Space again to let go.',
       title: 'Collapse',
       description:
@@ -206,6 +210,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'pathweaver',
+      walkthrough: kWalkthroughs['pathweaver']!,
       title: 'Path Weaver',
       description:
           'Route a path from start to end past obstacles with power-ups and one-way walls.',
@@ -273,6 +278,7 @@ class GameRegistry {
       walkthrough: const [
         'Select adjacent numbers that add up to the target sum before time or moves run out.',
         'Drag across the tiles, or tap them one by one. Tap the last tile again to deselect it, or tap a far-away tile to start over.',
+        'Going over the target clears your selection. Target Formula sets a fixed target of 10 or a random one from 10 to 22.',
       ],
       icon: Icons.add_box,
       category: 'Logic & Arithmetic Games',
@@ -325,6 +331,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'binarylights',
+      walkthrough: kWalkthroughs['binarylights']!,
       title: 'Binary Lights',
       description:
           'Toggle cells and their neighbors to match a target pattern or turn all lights off.',
@@ -376,6 +383,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'pattern_echo',
+      walkthrough: kWalkthroughs['pattern_echo']!,
       title: 'Pattern Echo',
       description:
           'Recreate briefly illuminated patterns. Turn up complexity with mental or visual rotation and mirrors.',
@@ -445,6 +453,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'missing_piece',
+      walkthrough: kWalkthroughs['missing_piece']!,
       title: 'Missing Piece',
       description:
           'Memorize a grid pattern of numbers or colors. Then, identify the missing parts.',
@@ -509,6 +518,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'sequence_trail',
+      walkthrough: kWalkthroughs['sequence_trail']!,
       title: 'Sequence Trail',
       description:
           'Tap numbers in ascending order before their individual countdown timers run out.',
@@ -577,6 +587,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'grid_painter',
+      walkthrough: kWalkthroughs['grid_painter']!,
       keyboardHint: 'Arrow keys or WASD move the brush. Space or Enter paints or erases the current cell.',
       title: 'Grid Painter',
       description:
@@ -630,6 +641,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'mirror_match',
+      walkthrough: kWalkthroughs['mirror_match']!,
       title: 'Mirror Match',
       description:
           'Manipulate half of the grid so that it mirrors the other half perfectly.',
@@ -684,6 +696,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'shape_shift',
+      walkthrough: kWalkthroughs['shape_shift']!,
       title: 'Shape Shift',
       description:
           'Swap adjacent tiles to match the target color grid configuration.',
@@ -735,6 +748,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'color_flood',
+      walkthrough: kWalkthroughs['color_flood']!,
       title: 'Color Flood',
       description:
           'Flood-fill the board with a single color starting from the top-left cell.',
@@ -786,6 +800,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'grid_runner',
+      walkthrough: kWalkthroughs['grid_runner']!,
       keyboardHint: 'Arrow keys or WASD set the runner\'s direction.',
       title: 'Grid Runner',
       description:
@@ -839,6 +854,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'chain_reaction',
+      walkthrough: kWalkthroughs['chain_reaction']!,
       title: 'Chain Reaction',
       description:
           'Trigger explosive chain reactions to clear the board with limited taps.',
@@ -895,6 +911,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'rotate_matrix',
+      walkthrough: kWalkthroughs['rotate_matrix']!,
       keyboardHint: 'Arrow keys or WASD choose a quadrant. Space, Enter or E rotates it right; Q rotates it left.',
       title: 'Rotate Matrix',
       description:
@@ -953,6 +970,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'gravity_shift',
+      walkthrough: kWalkthroughs['gravity_shift']!,
       keyboardHint: 'Arrow keys or WASD apply gravity in that direction.',
       title: 'Gravity Shift',
       description: 'Slide tiles under gravity to match a target pattern.',
@@ -1010,6 +1028,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'pulse',
+      walkthrough: kWalkthroughs['pulse']!,
       title: 'Pulse',
       description: 'Timed rhythmic taps matching a grid wave.',
       icon: Icons.access_time,
@@ -1049,6 +1068,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'grid_miner',
+      walkthrough: kWalkthroughs['grid_miner']!,
       title: 'Grid Miner',
       description: 'Collect resources on a grid with move limits.',
       icon: Icons.build,
@@ -1106,6 +1126,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'territory',
+      walkthrough: kWalkthroughs['territory']!,
       title: 'Territory',
       description:
           'Expand your territory to adjacent weighted cells and reach the target value within the move limit.',
@@ -1171,6 +1192,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'cluster',
+      walkthrough: kWalkthroughs['cluster']!,
       title: 'Cluster',
       description:
           'Connect matching colors to maximize cluster sizes within move limits.',
@@ -1223,6 +1245,7 @@ class GameRegistry {
     ),
     GameMetadata(
       id: 'wordsearch',
+      walkthrough: kWalkthroughs['wordsearch']!,
       title: 'Word Search',
       description: 'Find a list of hidden words inside the letter grid.',
       icon: Icons.search,

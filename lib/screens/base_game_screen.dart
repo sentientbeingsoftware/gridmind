@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../services/telemetry_service.dart';
 import '../models/game_metadata.dart';
 import '../services/game_registry.dart';
+import '../utils/rules_text.dart';
 
 /// Reusable base game screen shell that provides a premium, unified HUD layout
 /// for all mini-games in the GridMind suite.
@@ -536,6 +537,7 @@ class _BaseGameScreenState extends State<BaseGameScreen> {
             onPressed: () => _handleExit(context),
           ),
           actions: [
+            if (rulesChip(context, widget.gameId, widget.gameConfig) case final r?) r,
             if (widget.onHelp != null)
               IconButton(
                 icon: const Icon(Icons.help_outline),
