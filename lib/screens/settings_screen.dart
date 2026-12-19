@@ -7,6 +7,7 @@ import '../theme/theme_controller.dart';
 import 'custom_palette_dialog.dart';
 import 'walkthrough_dialog.dart';
 import 'feedback_screen.dart';
+import 'career_screen.dart';
 import '../services/app_persistence_service.dart';
 import '../services/telemetry_service.dart';
 import '../services/audio_service.dart';
@@ -580,6 +581,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 subtitle: const Text('Reopen the GridMind introduction'),
                 trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                 onTap: () => showAppIntroDialog(context),
+              ),
+            ],
+          ),
+
+          // --- Career Section ---
+          _buildSettingsSection(
+            theme,
+            title: 'Career',
+            icon: Icons.military_tech_outlined,
+            children: [
+              ListTile(
+                key: const Key('settings_career'),
+                minTileHeight: 48,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                title: const Text('Stats & Achievements'),
+                subtitle: const Text('Kept on this device only'),
+                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CareerScreen())),
               ),
             ],
           ),
