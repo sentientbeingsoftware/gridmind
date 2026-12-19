@@ -352,8 +352,8 @@ button: true,
 child: GestureDetector(
                   onTap: () => _floodFill(color),
                   child: Container(
-                    width: 44,
-                    height: 44,
+                    width: 48,
+                    height: 48,
                     decoration: BoxDecoration(
                       color: color,
                       shape: BoxShape.circle,
