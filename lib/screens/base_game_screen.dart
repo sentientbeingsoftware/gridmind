@@ -5,6 +5,8 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../services/telemetry_service.dart';
+import '../models/game_metadata.dart';
+import '../services/game_registry.dart';
 import '../services/career_service.dart';
 import '../utils/rules_text.dart';
 
@@ -188,6 +190,64 @@ class _BaseGameScreenState extends State<BaseGameScreen> with WidgetsBindingObse
     _stopwatch.stop();
     _logQuitEvent();
     super.dispose();
+  }
+
+  void _restart() {
+    _careerAbandon();
+    _careerBegin();
+    _stopwatch.reset();
+    _stopwatch.start();
+    _sessionStartTime = DateTime.now();
+    _loggedEndEvent = false;
+    widget.onReset?.call();
+  }
+
+  /// This game's own config one step harder, or null (no registry entry, or already at the maximum).
+  ({GameMetadata game, Map<String, dynamic> config})? _harder() {
+    final id = widget.gameId, cfg = widget.gameConfig;
+    if (id == null || cfg == null) return null;
+    for (final g in GameRegistry.games.where((g) => g.id == id)) {
+      final next = g.harderConfig(cfg);
+      if (next != null) return (game: g, config: next);
+    }
+    return null;
+  }
+
+  Widget _nextRow() {
+    final harder = _harder();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          if (harder != null)
+            Semantics(
+              button: true,
+              label: 'Try a harder setting: start a new game one step harder',
+              excludeSemantics: true,
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.trending_up),
+                label: const Text('Try a harder setting'),
+                onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(
+                    builder: (c) => harder.game.gameBuilder(c, harder.config))),
+              ),
+            ),
+          if (widget.onReset != null)
+            Semantics(
+              button: true,
+              label: 'Play again: restart this game',
+              excludeSemantics: true,
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.replay),
+                label: const Text('Play again'),
+                onPressed: _restart,
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   Future<void> _openSettings() async {
@@ -401,22 +461,28 @@ class _BaseGameScreenState extends State<BaseGameScreen> with WidgetsBindingObse
                       border: Border.all(color: Colors.green.shade200),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.check_circle_outline,
-                            color: Colors.green, size: 24),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            widget.victoryMessage,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.green.shade800),
-                          ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(Icons.check_circle_outline,
+                                color: Colors.green, size: 24),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                widget.victoryMessage,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.green.shade800),
+                              ),
+                            ),
+                          ],
                         ),
+                        _nextRow(),
                       ],
                     ),
                   ),
@@ -482,15 +548,7 @@ class _BaseGameScreenState extends State<BaseGameScreen> with WidgetsBindingObse
                       ElevatedButton.icon(
                         icon: const Icon(Icons.refresh),
                         label: const Text('Restart'),
-                        onPressed: () {
-                          _careerAbandon();
-                          _careerBegin();
-                          _stopwatch.reset();
-                          _stopwatch.start();
-                          _sessionStartTime = DateTime.now();
-                          _loggedEndEvent = false;
-                          if (widget.onReset != null) widget.onReset!();
-                        },
+                        onPressed: _restart,
                         style: ElevatedButton.styleFrom(padding: buttonPadding),
                       ),
                     ElevatedButton.icon(
