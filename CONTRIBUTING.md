@@ -27,7 +27,7 @@ flutter analyze
 flutter test
 ```
 
-Run them locally before you open the pull request.
+Run them locally before you open the pull request. `./scripts/dev lint`, `./scripts/dev test` and `./scripts/dev sync` (merge `main`, then lint and test) wrap them. Automated agents follow [AGENTS.md](AGENTS.md).
 
 ## Code style
 
