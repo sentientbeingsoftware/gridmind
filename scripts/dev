@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Task runner shared by humans and bots; same subcommands as the other game repos.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+FLUTTER="${FLUTTER_BIN:-$(command -v flutter || echo "$HOME/flutter/bin/flutter")}"
+
+case "${1:-help}" in
+  lint) "$FLUTTER" analyze ;;
+  test) "$FLUTTER" test ;;
+  sync)
+    # shortcut: no auto conflict resolution, resolve by hand then rerun.
+    git fetch -q origin main
+    git merge --no-edit origin/main || { echo "Unresolved conflicts:"; git diff --name-only --diff-filter=U; exit 1; }
+    "$0" lint && "$0" test
+    ;;
+  *) echo "Usage: ./scripts/dev {lint|test|sync}" >&2; exit 1 ;;
+esac
