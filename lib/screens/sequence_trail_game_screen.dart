@@ -1,3 +1,4 @@
+import '../utils/loss_text.dart';
 import '../utils/game_pause.dart';
 import 'package:material_ui/material_ui.dart';
 import 'dart:math';
@@ -365,7 +366,7 @@ class _SequenceTrailGameScreenState extends State<SequenceTrailGameScreen> with 
       currentScoreValue: '$_score',
       statusText: 'Current Target: $_nextTargetNumber',
       isGameOver: _isGameOver,
-      gameOverMessage: 'Game Over!',
+      gameOverMessage: LossText.sequenceTrail,
       onReset: _initializeGame,
       isGameInProgress: (_score > 0 || _livesLeft < widget.lives) && !_isGameOver,
       topHudExtra: Column(

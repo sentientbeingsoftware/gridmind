@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/sequence_trail_game_screen.dart';
 
 void main() {
@@ -98,7 +99,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Lives should become 0 and Game Over modal should render
-      expect(find.text('Game Over!'), findsOneWidget);
+      expect(find.text(LossText.sequenceTrail), findsOneWidget);
       expect(find.text('Score achieved: 0 points!'), findsOneWidget);
     });
 
@@ -124,7 +125,7 @@ void main() {
       await tester.tap(find.text('2'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Game Over!'), findsOneWidget);
+      expect(find.text(LossText.sequenceTrail), findsOneWidget);
     });
 // Decoys + moving: tick timers must not rebuild the grid, and must be cleaned up.
     testWidgets('decoys+moving: ticks repaint rings only; dispose cancels timers', (tester) async {
