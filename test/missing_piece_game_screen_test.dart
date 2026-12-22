@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/missing_piece_game_screen.dart';
 
 void main() {
@@ -96,7 +97,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Game Over modal should appear
-      expect(find.text('Game Over!'), findsOneWidget);
+      expect(find.text(LossText.missingPiece), findsOneWidget);
       expect(find.text('Score achieved: 0 points!'), findsOneWidget);
     });
 

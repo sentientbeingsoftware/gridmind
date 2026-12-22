@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/pattern_echo_game_screen.dart';
 import 'dart:math';
 
@@ -98,7 +99,7 @@ void main() {
       await tester.tap(tileFinder.first);
       await tester.pumpAndSettle();
 
-      expect(find.text('Game Over!'), findsOneWidget);
+      expect(find.text(LossText.patternEcho), findsOneWidget);
       expect(find.text('Final Score: 0 points!'), findsOneWidget);
     });
   });

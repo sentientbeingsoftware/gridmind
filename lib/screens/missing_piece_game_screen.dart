@@ -1,3 +1,4 @@
+import '../utils/loss_text.dart';
 import '../utils/game_pause.dart';
 import '../utils/color_names.dart';
 import 'package:material_ui/material_ui.dart';
@@ -352,7 +353,7 @@ class _MissingPieceGameScreenState extends State<MissingPieceGameScreen> with Co
       currentScoreValue: '$_score',
       statusText: _showingPattern ? 'MEMORIZE THE GRID' : 'IDENTIFY MISSING PIECES',
       isGameOver: _isGameOver,
-      gameOverMessage: 'Game Over!',
+      gameOverMessage: LossText.missingPiece,
       onReset: _initializeGame,
       isGameInProgress: (_score > 0 || _livesLeft < widget.lives) && !_isGameOver,
       topHudExtra: Column(

@@ -1,3 +1,4 @@
+import '../utils/loss_text.dart';
 import '../utils/game_pause.dart';
 import 'package:material_ui/material_ui.dart';
 import 'dart:math';
@@ -352,7 +353,7 @@ class _PatternEchoGameScreenState extends State<PatternEchoGameScreen> with Conf
       currentScoreValue: '$_score',
       statusText: _showingPattern ? 'MEMORIZE PATTERN' : 'RECREATE THE PATTERN',
       isGameOver: _isGameOver,
-      gameOverMessage: 'Game Over!',
+      gameOverMessage: LossText.patternEcho,
       onReset: _initializeGame,
       isGameInProgress: (_score > 0 || _livesLeft < widget.lives) && !_isGameOver,
       topHudExtra: Column(

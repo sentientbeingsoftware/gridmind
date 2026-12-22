@@ -1,3 +1,4 @@
+import '../utils/loss_text.dart';
 import '../utils/game_pause.dart';
 import '../utils/announce.dart';
 import 'package:flutter/gestures.dart';
@@ -397,7 +398,7 @@ class _SumGridGameScreenState extends State<SumGridGameScreen> with ConfigHighSc
       isGameWon: _isGameWon,
       isGameOver: _isGameOver && !_isGameWon,
       victoryMessage: 'Target Sums Cleared in $_moves moves!',
-      gameOverMessage: widget.gameMode == 'timed' ? 'Time Out! Final Score: $_score' : 'Game Over!',
+      gameOverMessage: LossText.sumGrid(_score),
       onReset: _initializeGame,
       isGameInProgress: isClassic ? (_moves > 0 && !_isGameOver) : !_isGameOver,
       topHudExtra: Column(
