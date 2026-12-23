@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'app_persistence_service.dart';
+import 'game_registry.dart';
 
 /// One unlockable achievement. [test] runs against the profile after each finished game.
 class Achievement {
@@ -36,13 +37,20 @@ class CareerProfile {
     try {
       final m = json.decode(raw) as Map<String, dynamic>;
       if (m['v'] != version) throw const FormatException('version');
+      // Drop ids of removed/renamed games and achievements so they cannot inflate totals.
+      final gameIds = {for (final g in GameRegistry.games) g.id};
       (m['games'] as Map<String, dynamic>).forEach((id, s) {
+        if (!gameIds.contains(id)) return;
         final g = (s as Map<String, dynamic>);
         p.games[id] = {
           for (final k in const ['started', 'completed', 'won', 'seconds']) k: (g[k] as num? ?? 0).toInt().clamp(0, 1 << 40),
         };
       });
-      (m['unlocked'] as Map<String, dynamic>).forEach((k, v) => p.unlocked[k] = v as String);
+      final achIds = {for (final a in kAchievements) a.id};
+      (m['unlocked'] as Map<String, dynamic>).forEach((k, v) {
+        final day = v as String;
+        if (achIds.contains(k)) p.unlocked[k] = day;
+      });
       p.lastDay = m['lastDay'] as String? ?? '';
       p.streak = (m['streak'] as num? ?? 0).toInt();
       p.bestStreak = (m['bestStreak'] as num? ?? 0).toInt();
