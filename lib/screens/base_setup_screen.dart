@@ -154,6 +154,7 @@ class _BaseSetupScreenState extends State<BaseSetupScreen> {
         elevation: 0,
         backgroundColor: background,
         leading: IconButton(
+          tooltip: 'Back',
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
         ),
