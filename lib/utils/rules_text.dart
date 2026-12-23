@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/game_metadata.dart';
 import '../services/game_registry.dart';
 import 'game_pause.dart';
+import 'rules_text_games.dart';
 
 /// Active rules of a running game in plain words, built from the same
 /// [ConfigOption]s the setup screen offered plus a few per-game sentences.
@@ -62,7 +63,7 @@ List<String> _sentences(String id, Map<String, dynamic> c) {
         if (c['moveMode'] == 'challenge') 'The clock is running; wrong guesses cost 10 seconds.',
       ];
   }
-  return const [];
+  return moreSentences(id, c);
 }
 
 /// Collapsed "Rules" app-bar button; opens a sheet listing [activeRules]. Null if none.
