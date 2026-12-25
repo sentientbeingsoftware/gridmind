@@ -545,7 +545,7 @@ class _GridPainterGameScreenState extends State<GridPainterGameScreen> with Conf
                                         style: TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.bold,
-                                          color: isFinished ? Colors.green : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                                          color: isFinished ? Colors.green.shade800 : theme.colorScheme.onSurface.withValues(alpha: 0.8),
                                         ),
                                       );
                                     }).toList(),
@@ -582,7 +582,7 @@ class _GridPainterGameScreenState extends State<GridPainterGameScreen> with Conf
                                           style: TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.bold,
-                                            color: isFinished ? Colors.green : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                                            color: isFinished ? Colors.green.shade800 : theme.colorScheme.onSurface.withValues(alpha: 0.8),
                                           ),
                                         ),
                                       );

@@ -360,9 +360,13 @@ class _GridMinerGameScreenState extends State<GridMinerGameScreen> with ConfigHi
       currentScoreValue: '$_score/$_totalResources',
       statusText: widget.moveMode == 'challenge' ? '⚡ Energy: $_energy%' : 'Unlimited Energy (Zen)',
       statusTextColor: widget.moveMode == 'challenge'
-          ? (_energy > 50
-              ? Colors.greenAccent
-              : (_energy > 20 ? Colors.orangeAccent : Colors.redAccent))
+          ? (theme.brightness == Brightness.dark
+              ? (_energy > 50
+                  ? Colors.greenAccent
+                  : (_energy > 20 ? Colors.orangeAccent : Colors.redAccent))
+              : (_energy > 50
+                  ? Colors.green.shade800
+                  : (_energy > 20 ? Colors.orange.shade900 : Colors.red.shade700)))
           : theme.colorScheme.primary,
       isGameWon: _isGameWon,
       isGameOver: _isGameOver,
