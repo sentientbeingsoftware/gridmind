@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/app_persistence_service.dart';
 import 'mixins/config_high_score_mixin.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 /// Largest group of orthogonally connected same-colour tiles.
 @visibleForTesting
@@ -330,7 +331,7 @@ class _ClusterGameScreenState extends State<ClusterGameScreen> with ConfigHighSc
       isGameWon: _isGameWon,
       isGameOver: _isGameOver,
       victoryMessage: 'Victory! Target cluster reached.',
-      gameOverMessage: 'Out of Swaps!',
+      gameOverMessage: LossText.cluster,
       onReset: _initializeGame,
       onUndo: _history.isNotEmpty ? _undo : null,
       isGameInProgress: _moves > 0 && !_isGameOver && !_isGameWon,

@@ -4,6 +4,7 @@ import 'dart:math';
 import 'dart:collection'; // Added for Queue
 import 'base_game_screen.dart';
 import 'mixins/config_high_score_mixin.dart';
+import '../utils/loss_text.dart';
 
 class PathWeaverGameScreen extends StatefulWidget {
   final int gridSize;
@@ -539,7 +540,7 @@ class _PathWeaverGameScreenState extends State<PathWeaverGameScreen> with Config
       isGameWon: _gameWon,
       isGameOver: _gameOver && !_gameWon,
       victoryMessage: 'You Win!',
-      gameOverMessage: 'No more moves! Game Over.',
+      gameOverMessage: LossText.pathWeaver,
       onReset: _resetGame,
       onUndo: _undoLastMove,
       onHelp: _showHelpDialog,

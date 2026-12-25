@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'base_game_screen.dart';
 import 'mixins/config_high_score_mixin.dart';
+import '../utils/loss_text.dart';
 
 /// Pulse Game
 ///
@@ -170,7 +171,7 @@ child: GestureDetector(
       currentScoreLabel: 'Score',
       currentScoreValue: '$_score',
       isGameOver: _gameOver,
-      gameOverMessage: 'Game Over! Final Score: $_score',
+      gameOverMessage: LossText.pulse(_score),
       onReset: _resetGame,
       isGameInProgress: _score > 0 && !_gameOver,
       child: Center(

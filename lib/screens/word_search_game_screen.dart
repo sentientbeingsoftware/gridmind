@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'mixins/config_high_score_mixin.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 class WordPlacement {
   final String word;
@@ -596,7 +597,7 @@ class _WordSearchGameScreenState extends State<WordSearchGameScreen> with Config
       victoryMessage: widget.moveMode == 'challenge' 
           ? 'Victory! Solved in ${_timeLimit - _timeLeft}s!' 
           : 'Victory! All words found!',
-      gameOverMessage: 'Out of Time!',
+      gameOverMessage: LossText.wordSearch,
       onReset: _initializeGame,
       onUndo: _foundPlacements.isNotEmpty ? _undo : null,
       isGameInProgress: _foundWords.isNotEmpty && !_isGameOver && !_isGameWon,

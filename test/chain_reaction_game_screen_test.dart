@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/chain_reaction_game_screen.dart';
 
 void main() {
@@ -101,7 +102,7 @@ void main() {
       await tester.tap(tileFinder);
       await tester.pumpAndSettle();
 
-      expect(find.text('Out of taps! Try again.'), findsOneWidget);
+      expect(find.text(LossText.chainReaction), findsOneWidget);
     });
 
     testWidgets('flying dots cross empty cells to trigger distant corners', (WidgetTester tester) async {

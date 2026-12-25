@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'mixins/config_high_score_mixin.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 /// Grid Miner Game
 ///
@@ -371,7 +372,7 @@ class _GridMinerGameScreenState extends State<GridMinerGameScreen> with ConfigHi
       isGameWon: _isGameWon,
       isGameOver: _isGameOver,
       victoryMessage: 'Victory! All resources collected.',
-      gameOverMessage: _energy <= 0 ? 'Out of Energy!' : 'Out of Moves!',
+      gameOverMessage: LossText.gridMiner(energy: _energy <= 0),
       onReset: _initializeGame,
       onUndo: _history.isNotEmpty ? _undo : null,
       isGameInProgress: _moves > 0 && !_isGameOver && !_isGameWon,

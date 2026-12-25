@@ -3,6 +3,7 @@ import 'dart:math';
 import '../services/app_persistence_service.dart';
 import 'mixins/config_high_score_mixin.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 /// Gravity Shift Game Screen
 ///
@@ -406,7 +407,7 @@ class _GravityShiftGameScreenState extends State<GravityShiftGameScreen> with Co
       isGameWon: _isGameWon,
       isGameOver: _isGameOver && !_isGameWon,
       victoryMessage: 'Solved in $_moves moves!',
-      gameOverMessage: 'Move limit exceeded! Try again.',
+      gameOverMessage: LossText.gravityShift,
       onReset: _initializeGame,
       onUndo: _history.isNotEmpty ? _undoMove : null,
       isGameInProgress: _moves > 0 && !_isGameOver,

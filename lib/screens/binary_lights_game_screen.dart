@@ -4,6 +4,7 @@ import '../services/app_persistence_service.dart';
 import 'mixins/config_high_score_mixin.dart';
 import '../utils/grid_utils.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 class BinaryLightsGameScreen extends StatefulWidget {
   final int gridSize;
@@ -194,7 +195,7 @@ class _BinaryLightsGameScreenState extends State<BinaryLightsGameScreen> with Co
       isGameWon: _isGameWon,
       isGameOver: _isGameOver && !_isGameWon,
       victoryMessage: 'Solved in $_moves moves!',
-      gameOverMessage: 'Failed! Exceeded move limit of ${_targetMoves * 2} moves!',
+      gameOverMessage: LossText.binaryLights(_targetMoves * 2),
       onReset: _initializeGame,
       isGameInProgress: _moves > 0 && !_isGameOver,
       topHudExtra: showTarget

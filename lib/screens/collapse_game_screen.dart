@@ -6,6 +6,7 @@ import 'dart:math';
 import '../models/collapse_models.dart';
 import 'base_game_screen.dart';
 import 'mixins/config_high_score_mixin.dart';
+import '../utils/loss_text.dart';
 
 /// Represents a single block in the Collapse game grid
 /// Each block has a color, match status, and unique identifier
@@ -889,7 +890,7 @@ class _CollapseGameScreenState extends State<CollapseGameScreen>
       isGameWon: _gameWon,
       isGameOver: _movesLeft == 0 && !_gameWon,
       victoryMessage: 'Target Reached in $movesUsed moves!',
-      gameOverMessage: 'Out of moves! Final Score: $_score',
+      gameOverMessage: LossText.collapse(_score),
       onReset: _initializeGrid,
       isGameInProgress: movesUsed > 0 && !_gameWon,
       child: Center(
