@@ -26,7 +26,7 @@ Derived from `lib/services/telemetry_service.dart`, `lib/services/feedback_servi
 - **Fields**: title, message, feedback type, `app_id`, `app_version`, OS name and version, fixed `device_model` ("Native Client" on mobile), `connection_type` ("Native Network"), a random `session_id` generated per launch and never saved.
 - **Optional email**: sent in the private telemetry field. Per the in-code comment the server strips it from the public issue and stores it privately; this is server behaviour that is not verified here.
 - **Optional diagnostics** (switch on the form, on by default): high scores per game, palette type, theme mode.
-- **Public**: the title and message become a public GitHub issue. The form must warn users not to include personal data (check the screen text before release).
+- **Public**: the title and message become a public GitHub issue. The form tells users it is public and not to include personal information.
 - **Data types**: Personal info > Email address (optional); App activity > Other user-generated content; App info and performance > Diagnostics. Purpose: App functionality. Not shared.
 
 ### Stays on the device only
