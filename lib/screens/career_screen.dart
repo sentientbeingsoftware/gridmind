@@ -17,6 +17,7 @@ class _CareerScreenState extends State<CareerScreen> {
   void initState() {
     super.initState();
     CareerService.instance.load().then((p) {
+      if (p.corrupt) CareerService.instance.acknowledgeCorrupt();
       if (mounted) setState(() => _profile = p);
     });
   }

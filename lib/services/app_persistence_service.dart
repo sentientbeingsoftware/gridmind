@@ -206,6 +206,11 @@ class AppPersistenceService {
 
   Future<String?> getCareerJson() async => (await _getPrefs()).getString(_careerKey);
   Future<void> setCareerJson(String v) async => (await _getPrefs()).setString(_careerKey, v);
+  // Last known-good copy, and the raw text of an unreadable profile (never overwritten by saves).
+  Future<String?> getCareerBak() async => (await _getPrefs()).getString('career_profile_bak');
+  Future<void> setCareerBak(String v) async => (await _getPrefs()).setString('career_profile_bak', v);
+  Future<String?> getCareerQuarantine() async => (await _getPrefs()).getString('career_profile_quarantine');
+  Future<void> setCareerQuarantine(String v) async => (await _getPrefs()).setString('career_profile_quarantine', v);
 
   // Favorites management
   static const String _favoritesKey = 'favorite_games';
