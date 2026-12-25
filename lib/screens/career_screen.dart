@@ -104,7 +104,7 @@ class _CareerScreenState extends State<CareerScreen> {
                         color: p.unlocked.containsKey(a.id) ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant,
                       ),
                       title: Text(a.title),
-                      subtitle: Text(a.description),
+                      subtitle: Text('${a.description}\n${p.unlocked.containsKey(a.id) ? 'Unlocked ${p.unlocked[a.id]}' : 'Locked'}'),
                     ),
                 ]),
               ],
