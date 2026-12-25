@@ -254,11 +254,14 @@ class _BaseGameScreenState extends State<BaseGameScreen> with WidgetsBindingObse
     // The game stays mounted underneath; hold its timers and the session clock meanwhile.
     GamePause.paused.value = true;
     _stopwatch.stop();
+    final pausedCareer = _careerOpen && _careerWatch.isRunning;
+    if (pausedCareer) _careerWatch.stop();
     try {
       await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
     } finally {
       GamePause.paused.value = false;
       if (mounted) _stopwatch.start();
+      if (pausedCareer && _careerOpen) _careerWatch.start();
     }
   }
 
@@ -619,13 +622,7 @@ class _BaseGameScreenState extends State<BaseGameScreen> with WidgetsBindingObse
               IconButton(
                 icon: const Icon(Icons.refresh),
                 tooltip: 'Restart',
-                onPressed: () {
-                  _stopwatch.reset();
-                  _stopwatch.start();
-                  _sessionStartTime = DateTime.now();
-                  _loggedEndEvent = false;
-                  if (widget.onReset != null) widget.onReset!();
-                },
+                onPressed: _restart,
               ),
             ...?widget.appBarActions,
             IconButton(
