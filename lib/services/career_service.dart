@@ -116,21 +116,39 @@ class CareerService {
   @visibleForTesting
   void resetQueue() => _queue = Future.value();
 
+  /// Main copy, else the known-good backup, else an empty profile flagged [CareerProfile.corrupt].
   Future<CareerProfile> load() async {
     try {
-      return CareerProfile.fromJson(await _store.getCareerJson());
+      final raw = await _store.getCareerJson();
+      final p = CareerProfile.fromJson(raw);
+      if (!p.corrupt) return p;
+      final bakRaw = await _store.getCareerBak();
+      if (bakRaw != null && bakRaw.isNotEmpty) {
+        final bak = CareerProfile.fromJson(bakRaw);
+        if (!bak.corrupt) return bak;
+      }
+      if (await _store.getCareerQuarantine() == null && raw != null) await _store.setCareerQuarantine(raw);
+      return p;
     } catch (_) {
       return CareerProfile()..corrupt = true;
     }
   }
 
-  Future<T> _edit<T>(T Function(CareerProfile p) fn) {
+  /// Call once the reset notice has been shown: only now may an empty profile replace the unreadable one.
+  Future<void> acknowledgeCorrupt() => _edit<void>((p) {}, force: true);
+
+  Future<T> _edit<T>(T Function(CareerProfile p) fn, {bool force = false}) {
     final c = Completer<T>();
     _queue = _queue.then((_) async {
       try {
         final p = await load();
         final r = fn(p);
-        await _store.setCareerJson(p.toJson());
+        // An unreadable profile stays untouched until the player has been told (see acknowledgeCorrupt).
+        if (!p.corrupt || force) {
+          final j = p.toJson();
+          await _store.setCareerJson(j);
+          await _store.setCareerBak(j);
+        }
         c.complete(r);
       } catch (e) {
         debugPrint('Career update failed: $e');

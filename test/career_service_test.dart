@@ -49,11 +49,9 @@ void main() {
       expect(p.corrupt, isTrue, reason: raw);
       expect(p.wins, 0);
     }
-    // Next event overwrites it with a valid profile.
+    // A game start must not overwrite it before the notice is shown (see career_recovery_test.dart).
     await svc.gameStarted('simon');
-    final p = await svc.load();
-    expect(p.corrupt, isFalse);
-    expect(p.started, 1);
+    expect((await svc.load()).corrupt, isTrue);
   });
 
   test('missing data is a fresh profile, not corrupt', () async {
