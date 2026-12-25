@@ -416,7 +416,7 @@ class _SumGridGameScreenState extends State<SumGridGameScreen> with ConfigHighSc
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: currentSum > _targetSum ? Colors.red : Colors.green,
+              color: currentSum > _targetSum ? Colors.red.shade700 : Colors.green.shade800,
             ),
           ),
         ],
