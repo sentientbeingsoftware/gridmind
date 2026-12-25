@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/territory_game_screen.dart';
 import 'package:gridmind/services/app_persistence_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -104,7 +105,7 @@ void main() {
       await tester.pump();
       await tester.tap(cells.at(3)); // 7 > 5 -> bust
       await tester.pump();
-      expect(find.text('Bust! You went over the target.'), findsOneWidget);
+      expect(find.text(LossText.territory(bust: true)), findsOneWidget);
 
       cells = await start([1, 3, -2, 1, 1, 1, 1, 1, 1], 9);
       await tester.tap(cells.at(1));
@@ -142,7 +143,7 @@ void main() {
       await tester.tap(cells.at(2));
       await tester.pump();
 
-      expect(find.text('Game Over - No more moves.'), findsOneWidget);
+      expect(find.text(LossText.territory(bust: false)), findsOneWidget);
     });
 
     testWidgets('a win saves fewest moves; a worse win does not overwrite it', (tester) async {

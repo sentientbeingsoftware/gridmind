@@ -4,6 +4,7 @@ import 'dart:math';
 import '../services/app_persistence_service.dart';
 import 'mixins/config_high_score_mixin.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 class ColorFloodGameScreen extends StatefulWidget {
   final int gridSize;
@@ -288,7 +289,7 @@ class _ColorFloodGameScreenState extends State<ColorFloodGameScreen> with Config
       isGameWon: _isGameWon,
       isGameOver: _isGameOver && !_isGameWon,
       victoryMessage: 'Solved in $_moves moves!',
-      gameOverMessage: 'Failed! Exceeded move limit of $_moveLimit!',
+      gameOverMessage: LossText.colorFlood(_moveLimit),
       onReset: _initializeGame,
       onUndo: _history.isNotEmpty ? _undoMove : null,
       onHelp: _showHelpDialog,

@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'base_game_screen.dart';
 import 'mixins/config_high_score_mixin.dart';
+import '../utils/loss_text.dart';
 
 /// Territory Game
 ///
@@ -337,7 +338,7 @@ child: GestureDetector(
       isGameOver: _gameOver && !_won,
       victoryMessage: 'Victory! Territory captured.',
       onUndo: _undo,
-      gameOverMessage: _bust ? 'Bust! You went over the target.' : 'Game Over - No more moves.',
+      gameOverMessage: LossText.territory(bust: _bust),
       onReset: _reset,
       onHelp: _showHelpDialog,
       isGameInProgress: _moves > 0 && !_gameOver,

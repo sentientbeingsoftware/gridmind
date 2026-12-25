@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/path_weaver_game_screen.dart';
 import 'dart:math';
 
@@ -258,13 +259,13 @@ void main() {
     await tester.pumpAndSettle();
 
     // Verify initial state is not Game Over yet
-    expect(find.text('No more moves! Game Over.'), findsNothing);
+    expect(find.text(LossText.pathWeaver), findsNothing);
 
     // Tap (0, 1) to make the only valid move.
     await tapCell(tester, 0, 1, 3);
 
     // Now player has no valid directions left. The game should show Game Over.
-    expect(find.text('No more moves! Game Over.'), findsOneWidget);
+    expect(find.text(LossText.pathWeaver), findsOneWidget);
   });
 
   testWidgets('PathWeaverGameScreen non-testMode generates grid safely with oneWayPaths without hanging', (WidgetTester tester) async {

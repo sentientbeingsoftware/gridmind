@@ -4,6 +4,7 @@ import 'dart:math';
 import '../services/app_persistence_service.dart';
 import 'base_game_screen.dart';
 import 'mixins/config_high_score_mixin.dart';
+import '../utils/loss_text.dart';
 
 class ChainReactionGameScreen extends StatefulWidget {
   final int gridSize;
@@ -500,7 +501,7 @@ class _ChainReactionGameScreenState extends State<ChainReactionGameScreen>
       isGameWon: _isGameWon,
       isGameOver: _isGameOver && !_isGameWon,
       victoryMessage: 'Chain Reaction complete! Solved in $_taps taps!',
-      gameOverMessage: 'Out of taps! Try again.',
+      gameOverMessage: LossText.chainReaction,
       onReset: _initializeGame,
       isGameInProgress: _taps > 0 && !_isGameOver,
       onHelp: _showHelpDialog,

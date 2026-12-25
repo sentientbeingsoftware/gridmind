@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/rotate_matrix_game_screen.dart';
 
 void main() {
@@ -125,7 +126,7 @@ void main() {
 
       // Moves = 1 (equals max limit 1, and target is not matched)
       // Should show game over overlay
-      expect(find.text('Move limit exceeded! Try again.'), findsOneWidget);
+      expect(find.text(LossText.rotateMatrix), findsOneWidget);
     });
 
     testWidgets('generated puzzle does not win on first move across sizes 4-10', (WidgetTester tester) async {

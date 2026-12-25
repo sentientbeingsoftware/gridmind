@@ -5,6 +5,7 @@ import 'dart:math';
 import '../services/app_persistence_service.dart';
 import 'mixins/config_high_score_mixin.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 class GridRunnerGameScreen extends StatefulWidget {
   final int gridSize;
@@ -273,7 +274,7 @@ class _GridRunnerGameScreenState extends State<GridRunnerGameScreen> with Config
       isGameWon: _isGameWon,
       isGameOver: _isGameOver && !_isGameWon,
       victoryMessage: 'Success! Solved in $_moves steps!',
-      gameOverMessage: 'Crashed! Game Over.',
+      gameOverMessage: LossText.gridRunner,
       onReset: _initializeGame,
       isGameInProgress: _moves > 0 && !_isGameOver,
       onArrowKey: (dr, dc) => _changeDirection(Point(dr, dc)),

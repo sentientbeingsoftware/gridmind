@@ -3,6 +3,7 @@ import 'dart:math';
 import '../services/app_persistence_service.dart';
 import 'mixins/config_high_score_mixin.dart';
 import 'base_game_screen.dart';
+import '../utils/loss_text.dart';
 
 class MirrorMatchGameScreen extends StatefulWidget {
   final int gridSize;
@@ -382,7 +383,7 @@ class _MirrorMatchGameScreenState extends State<MirrorMatchGameScreen> with Conf
       isGameWon: _isGameWon,
       isGameOver: _isGameOver && !_isGameWon,
       victoryMessage: 'Solved in $_moves moves!',
-      gameOverMessage: 'Failed! Exceeded move limit of $_moveLimit!',
+      gameOverMessage: LossText.mirrorMatch(_moveLimit),
       onReset: _initializeGame,
       onUndo: _history.isNotEmpty ? _undoMove : null,
       onHelp: _showHelpDialog,

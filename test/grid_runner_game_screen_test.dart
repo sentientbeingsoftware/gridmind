@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/grid_runner_game_screen.dart';
 import 'dart:math';
 
@@ -94,7 +95,7 @@ void main() {
       await tester.tap(upArrow);
       await tester.pumpAndSettle();
 
-      expect(find.text('Crashed! Game Over.'), findsOneWidget);
+      expect(find.text(LossText.gridRunner), findsOneWidget);
     });
   });
 }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gridmind/utils/loss_text.dart';
 import 'package:gridmind/screens/pulse_game_screen.dart';
 import 'package:gridmind/services/app_persistence_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -58,7 +59,7 @@ void main() {
       await tester.pump();
 
       // Should be game over with final score
-      expect(find.text('Game Over! Final Score: 0'), findsOneWidget);
+      expect(find.text(LossText.pulse(0)), findsOneWidget);
     });
 
     testWidgets('timer advances active cell over time', (WidgetTester tester) async {

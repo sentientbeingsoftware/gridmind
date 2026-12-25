@@ -8,6 +8,7 @@ import '../services/game_effects.dart';
 import '../services/app_persistence_service.dart';
 import 'base_game_screen.dart';
 import 'mixins/config_high_score_mixin.dart';
+import '../utils/loss_text.dart';
 
 /// Main game screen for the Simon memory game
 /// Implements the classic Simon pattern-matching gameplay where players
@@ -373,7 +374,7 @@ class _SimonGameScreenState extends State<SimonGameScreen> with ConfigHighScoreM
               ? "Getting Ready..."
               : "Watch the Pattern"),
       isGameOver: _gameOver,
-      gameOverMessage: 'Wrong move! Final score: $score',
+      gameOverMessage: LossText.simon(score),
       onReset: _resetGame,
       isGameInProgress: _sequence.isNotEmpty && !_gameOver,
       child: Center(
