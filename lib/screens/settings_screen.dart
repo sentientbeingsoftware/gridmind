@@ -183,6 +183,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ]);
       final type = results[0] as String;
       final custom = results[1] as List<Color>;
+      if (AppPersistenceService.takeResetNotice() && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Saved settings could not be read and were reset')),
+        );
+      }
 
       if (mounted) {
         setState(() {
