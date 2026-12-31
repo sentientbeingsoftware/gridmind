@@ -1,3 +1,4 @@
+import '../widgets/lives_row.dart';
 import '../utils/loss_text.dart';
 import '../utils/game_pause.dart';
 import '../utils/color_names.dart';
@@ -361,10 +362,7 @@ class _MissingPieceGameScreenState extends State<MissingPieceGameScreen> with Co
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                'Lives: ${"❤️" * _livesLeft}',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-              ),
+              LivesRow(_livesLeft),
             ],
           ),
         ],

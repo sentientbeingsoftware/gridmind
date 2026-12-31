@@ -38,17 +38,8 @@ const tapTargetExceptions = <String, AuditException>{
     cases: {'360x640@1.5'}
   ),
   'chain_reaction': (
-    reason: 'dense board; cells are ~44dp at every size (fit to window)',
-    cases: {
-      '360x640@1.0',
-      '360x640@1.5',
-      '412x915@1.0',
-      '412x915@1.5',
-      '1080x1920@1.0',
-      '1080x1920@1.5',
-      '1920x1080@1.0',
-      '1920x1080@1.5',
-    },
+    reason: '48dp cells, board scaled to fit the 360x640 window',
+    cases: small,
   ),
   'wordsearch': (
     reason: 'dense letter grid (12x12+); cells are 22-31dp by design',
@@ -68,9 +59,6 @@ const contrastExceptions = <String, AuditException>{
         'needs a layout change, not a colour',
     cases: {'360x640@1.0'},
   ),
-  'sequence_trail': (reason: _lives, cases: {'360x640@1.0'}),
-  'pattern_echo': (reason: _lives, cases: {'360x640@1.0'}),
-  'missing_piece': (reason: _lives, cases: {'360x640@1.0'}),
   'grid_painter': (
     reason: '10dp column clues (6dp wide) are sampled against neighbouring '
         'cells; fails intermittently by size (random puzzle), 1.6:1 measured',
@@ -79,24 +67,7 @@ const contrastExceptions = <String, AuditException>{
       '1080x1920@1.0', '1080x1920@1.5', '1920x1080@1.0', '1920x1080@1.5',
     },
   ),
-  'rotate_matrix': (
-    reason: 'selected-quadrant label uses the random palette[0] colour; '
-        'needs a palette decision (clamp contrast or use onSurface)',
-    cases: {
-      '360x640@1.0',
-      '360x640@1.5',
-      '412x915@1.0',
-      '412x915@1.5',
-      '1080x1920@1.0',
-      '1080x1920@1.5',
-      '1920x1080@1.0',
-      '1920x1080@1.5',
-    },
-  ),
 };
-const _lives =
-    'Lives row measures 1.7:1 with default text colour (heart emoji skew '
-    'the sampled colour); fix is icons instead of emoji (layout change)';
 
 bool audited(Map<String, AuditException> ex, String id, String caseKey) =>
     !(ex[id]?.cases.contains(caseKey) ?? false);

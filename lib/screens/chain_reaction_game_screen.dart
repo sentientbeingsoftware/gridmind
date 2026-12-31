@@ -507,8 +507,9 @@ class _ChainReactionGameScreenState extends State<ChainReactionGameScreen>
       onHelp: _showHelpDialog,
       child: Center(
         child: Container(
-          width: 300,
-          height: 300,
+          // 48dp cells (+3dp gaps, 8dp padding, 1dp border); 300 is the floor
+          width: max(300.0, widget.gridSize * 51.0 + 15),
+          height: max(300.0, widget.gridSize * 51.0 + 15),
           padding: const EdgeInsets.all(8.0),
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainerHighest

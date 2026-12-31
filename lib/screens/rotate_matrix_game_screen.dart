@@ -517,7 +517,6 @@ class _RotateMatrixGameScreenState extends State<RotateMatrixGameScreen> with Co
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final themeColor = _palette.isNotEmpty ? _palette[0] : theme.colorScheme.primary;
 
     return BaseGameScreen(
       // Quadrants are 0 1 / 2 3: arrows pick one; Space/Enter/E rotate right, Q left.
@@ -592,7 +591,7 @@ class _RotateMatrixGameScreenState extends State<RotateMatrixGameScreen> with Co
                           _getQuadrantLabel(_selectedQuadrant),
                           textAlign: TextAlign.center,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: themeColor),
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: theme.colorScheme.onSurface),
                         ),
                       ),
                       const SizedBox(width: 16),
