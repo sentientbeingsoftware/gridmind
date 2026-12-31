@@ -17,7 +17,7 @@ class _CareerScreenState extends State<CareerScreen> {
   void initState() {
     super.initState();
     CareerService.instance.load().then((p) {
-      if (p.corrupt) CareerService.instance.acknowledgeCorrupt();
+      if (p.corrupt || p.recovered) CareerService.instance.acknowledgeCorrupt();
       if (mounted) setState(() => _profile = p);
     });
   }
@@ -87,6 +87,11 @@ class _CareerScreenState extends State<CareerScreen> {
                       'Your saved career data could not be read, so it was reset. New games will be tracked from now on.',
                       style: TextStyle(color: theme.colorScheme.error),
                     ),
+                  ),
+                if (p.recovered)
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 16),
+                    child: Text('Your career data was restored from its backup.'),
                   ),
                 _card(theme, 'Stats', Icons.bar_chart, [
                   _stat('Games started', '${p.started}'),

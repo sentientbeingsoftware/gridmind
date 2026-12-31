@@ -51,7 +51,9 @@ class AppPersistenceService {
 
   Future<void> setLastConfig(String game, Map<String, dynamic> config) async {
     final prefs = await _getPrefs();
-    await prefs.setString('last_config_$game', json.encode(config, toEncodable: (o) => o is Enum ? o.name : o));
+    final v = json.encode(config, toEncodable: (o) => o is Enum ? o.name : o);
+    await prefs.setString('last_config_$game', v);
+    await prefs.setString('last_config_$game.bak', v);
   }
 
   /// Set when a saved setting could not be parsed and was reset; the next
@@ -65,20 +67,40 @@ class AppPersistenceService {
     return p;
   }
 
-  Future<Map<String, dynamic>?> getLastConfig(String game) async {
-    final prefs = await _getPrefs();
-    final key = 'last_config_$game';
+  /// Set when an unreadable saved setting was restored from its `.bak` copy: an info, not a loss.
+  static bool _recoveredNoticePending = false;
+
+  static bool takeRecoveredNotice() {
+    final p = _recoveredNoticePending;
+    _recoveredNoticePending = false;
+    return p;
+  }
+
+  /// Parses [key]; if unreadable, restores the `.bak` copy, else drops only these keys and flags a reset.
+  Future<T?> _readWithBak<T>(SharedPreferences prefs, String key, T Function(String) parse) async {
     final str = prefs.getString(key);
     if (str == null || str.isEmpty) return null;
     try {
-      return json.decode(str) as Map<String, dynamic>;
-    } catch (e) {
-      // Reset only this key; high scores live under other keys.
-      await prefs.remove(key);
-      _resetNoticePending = true;
-      return null;
+      return parse(str);
+    } catch (_) {}
+    final bak = prefs.getString('$key.bak');
+    if (bak != null && bak.isNotEmpty) {
+      try {
+        final v = parse(bak);
+        await prefs.setString(key, bak);
+        _recoveredNoticePending = true;
+        return v;
+      } catch (_) {}
     }
+    // Reset only these keys; high scores live under other keys.
+    await prefs.remove(key);
+    await prefs.remove('$key.bak');
+    _resetNoticePending = true;
+    return null;
   }
+
+  Future<Map<String, dynamic>?> getLastConfig(String game) async =>
+      _readWithBak(await _getPrefs(), 'last_config_$game', (s) => json.decode(s) as Map<String, dynamic>);
 
   static const String _paletteTypeKey = 'color_palette_type';
   static const String _customPaletteKey = 'custom_palette_colors';
@@ -97,19 +119,13 @@ class AppPersistenceService {
     final prefs = await _getPrefs();
     final hexList = colors.map((c) => c.toARGB32().toRadixString(16)).join(',');
     await prefs.setString(_customPaletteKey, hexList);
+    await prefs.setString('$_customPaletteKey.bak', hexList);
   }
 
   Future<List<Color>> getCustomPalette() async {
-    final prefs = await _getPrefs();
-    final hexList = prefs.getString(_customPaletteKey);
-    if (hexList == null || hexList.isEmpty) return [];
-    try {
-      return hexList.split(',').map((hex) => Color(int.parse(hex, radix: 16))).toList();
-    } catch (_) {
-      await prefs.remove(_customPaletteKey);
-      _resetNoticePending = true;
-      return [];
-    }
+    final v = await _readWithBak(await _getPrefs(), _customPaletteKey,
+        (s) => s.split(',').map((hex) => Color(int.parse(hex, radix: 16))).toList());
+    return v ?? [];
   }
 
   static const String _themeModeKey = 'app_theme_mode';
