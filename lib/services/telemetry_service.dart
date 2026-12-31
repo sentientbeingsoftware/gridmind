@@ -142,7 +142,7 @@ class TelemetryService {
     final prefs = await _getPrefs();
     final queue = prefs.getStringList(_telemetryQueueKey) ?? [];
     if (queue.isEmpty) return;
-    final sentCount = queue.length;
+    final sent = List<String>.of(queue);
 
     final eventsList = <dynamic>[];
     for (final raw in queue) {
@@ -151,7 +151,7 @@ class TelemetryService {
     }
     if (eventsList.isEmpty) {
       // Nothing decodable: discard so a corrupt entry can't wedge the queue.
-      await _dropSent(prefs, sentCount);
+      await _dropSent(prefs, sent);
       return;
     }
     final payload = {
@@ -173,11 +173,11 @@ class TelemetryService {
       if (response.statusCode == 200 || response.statusCode == 201) {
         _clearBackoff();
         debugPrint('Telemetry flush successful: ${response.statusCode}');
-        await _dropSent(prefs, sentCount);
+        await _dropSent(prefs, sent);
       } else if (_permanentRejections.contains(response.statusCode)) {
         _clearBackoff();
         debugPrint('Telemetry batch rejected (${response.statusCode}); discarding it');
-        await _dropSent(prefs, sentCount);
+        await _dropSent(prefs, sent);
       } else {
         _recordFailure(response);
         debugPrint('Telemetry flush failed with status: ${response.statusCode}');
@@ -218,11 +218,17 @@ class TelemetryService {
     }
   }
 
-  /// Drops the first [sentCount] entries; events queued during the request survive.
-  Future<void> _dropSent(SharedPreferences prefs, int sentCount) async {
+  /// Drops the [sent] entries from the front; events queued during the request
+  /// survive, even if the cap trimmed some of the sent ones meanwhile.
+  Future<void> _dropSent(SharedPreferences prefs, List<String> sent) async {
     final current = prefs.getStringList(_telemetryQueueKey) ?? [];
-    if (current.length > sentCount) {
-      await prefs.setStringList(_telemetryQueueKey, current.sublist(sentCount));
+    final sentSet = sent.toSet();
+    var i = 0;
+    while (i < current.length && sentSet.contains(current[i])) {
+      i++;
+    }
+    if (current.length > i) {
+      await prefs.setStringList(_telemetryQueueKey, current.sublist(i));
     } else {
       await prefs.remove(_telemetryQueueKey);
     }
