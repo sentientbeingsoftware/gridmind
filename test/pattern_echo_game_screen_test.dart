@@ -40,7 +40,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(PatternEchoGameScreen), findsOneWidget);
       expect(find.text('Score'), findsOneWidget);
-      expect(find.text('Lives: ❤️❤️❤️'), findsOneWidget);
+      expect(find.text('Lives: 3'), findsOneWidget);
     });
 
     testWidgets('mental mode: correct tap at transformed cell advances round', (WidgetTester tester) async {

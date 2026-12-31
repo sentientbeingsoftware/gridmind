@@ -19,7 +19,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(MissingPieceGameScreen), findsOneWidget);
       expect(find.text('Score'), findsOneWidget);
-      expect(find.text('Lives: ❤️❤️❤️'), findsOneWidget);
+      expect(find.text('Lives: 3'), findsOneWidget);
     });
 
     testWidgets('renders screen in colors mode', (WidgetTester tester) async {

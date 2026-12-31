@@ -21,7 +21,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(SequenceTrailGameScreen), findsOneWidget);
       expect(find.text('Score'), findsOneWidget);
-      expect(find.text('Lives: ❤️❤️❤️'), findsOneWidget);
+      expect(find.text('Lives: 3'), findsOneWidget);
     });
 
     testWidgets('tapping correct numbers in sequence clears round and increments score', (WidgetTester tester) async {
@@ -92,7 +92,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Lives: ❤️'), findsOneWidget);
+      expect(find.text('Lives: 1'), findsOneWidget);
 
       // Tap 'X' (index 2)
       await tester.tap(find.text('X'));
