@@ -43,11 +43,13 @@ class _BaseSetupScreenState extends State<BaseSetupScreen> {
     setState(() {
       _loading = false;
     });
-    if (AppPersistenceService.takeResetNotice()) {
+    final reset = AppPersistenceService.takeResetNotice();
+    final restored = AppPersistenceService.takeRecoveredNotice();
+    if (reset || restored) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Saved settings could not be read and were reset')),
+          SnackBar(content: Text(reset ? 'Saved settings could not be read and were reset' : 'Saved settings were restored from a backup')),
         );
       });
     }

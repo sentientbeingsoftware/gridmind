@@ -29,6 +29,9 @@ class CareerProfile {
   /// True when stored data was unreadable and this profile started empty.
   bool corrupt = false;
 
+  /// True when the main copy was unreadable and this profile came from the backup (info, nothing lost).
+  bool recovered = false;
+
   CareerProfile();
 
   factory CareerProfile.fromJson(String? raw) {
@@ -125,7 +128,7 @@ class CareerService {
       final bakRaw = await _store.getCareerBak();
       if (bakRaw != null && bakRaw.isNotEmpty) {
         final bak = CareerProfile.fromJson(bakRaw);
-        if (!bak.corrupt) return bak;
+        if (!bak.corrupt) return bak..recovered = true;
       }
       if (await _store.getCareerQuarantine() == null && raw != null) await _store.setCareerQuarantine(raw);
       return p;
@@ -134,7 +137,7 @@ class CareerService {
     }
   }
 
-  /// Call once the reset notice has been shown: only now may an empty profile replace the unreadable one.
+  /// Call once the reset/recovery notice has been shown: only now may an empty profile replace the unreadable one.
   Future<void> acknowledgeCorrupt() => _edit<void>((p) {}, force: true);
 
   Future<T> _edit<T>(T Function(CareerProfile p) fn, {bool force = false}) {
